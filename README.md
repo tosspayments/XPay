@@ -6,52 +6,59 @@ XPayClient 라이브러리로 토스페이먼츠 XPay 결제를 연동하는 샘
 
 ## 구성
 
+언어별 폴더 아래에 기능별 폴더가 있고, 기능별 폴더마다 zip 파일 하나가 들어 있습니다. zip 에는 **공통 라이브러리 + conf + 해당 기능의 샘플**이 함께 들어 있어서, 필요한 기능의 zip 하나만 받아 풀면 바로 실행할 수 있습니다.
+
 ```text
-xpay-samples/
-├── asp/                       # ASP(Classic) 샘플
-│   ├── install/               # COM 라이브러리 (XPayClientCom.dll)
-│   ├── lgdacom/               # 설정 파일. 웹에서 접근할 수 없는 경로에 둡니다.
-│   └── webapp/                # 그대로 배포할 수 있는 웹 애플리케이션
-├── dotnet/                    # ASP.NET(C#) 샘플
-│   ├── lgdacom/               # 설정 파일. 웹에서 접근할 수 없는 경로에 둡니다.
-│   └── webapp/                # 그대로 배포할 수 있는 웹 애플리케이션 (bin/XPayClientNet.dll)
-├── https-api/                 # HTTPS로 직접 호출하는 기능 (조회, 무이자할부, 에스크로)
-├── java/                      # Java(JSP) 샘플
-│   ├── lgdacom/               # 설정 파일. 웹에서 접근할 수 없는 경로에 둡니다.
-│   ├── lib-jdk1.7/            # JDK 1.7 용 XPayClient 빌드와 라이브러리
-│   └── webapp/                # 그대로 배포할 수 있는 웹 애플리케이션
-│       ├── WEB-INF/lib/       # XPayClient 4.1.0.0 (JDK 1.8 ~ 17 빌드)와 공통 라이브러리
-│       └── <기능>/            # 기능별 샘플
-├── no-xpayclient/             # XPayClient를 쓰지 않는 샘플 (안심키인)
-└── php/                       # PHP 샘플 (PHP 5.6 ~ 8.x)
-    ├── lgdacom/               # 설정 파일. 웹에서 접근할 수 없는 경로에 둡니다.
-    └── webapp/                # 샘플 페이지. webapp/lgdacom/ 에 PHP 라이브러리를 둡니다.
+XPay/
+├── asp/                                    # ASP(Classic)
+│   ├── unified-checkout/
+│   │   ├── README.md                       # 기능 설명 (진입 페이지, 수정할 값)
+│   │   └── xpay-asp-unified-checkout.zip   # 공통 라이브러리 + conf + 통합결제창 샘플
+│   ├── cancel/
+│   │   ├── README.md
+│   │   └── xpay-asp-cancel.zip
+│   └── ...                                 # 기능별 폴더 14개
+├── dotnet/                                 # ASP.NET(C#). 구성은 asp/ 와 같습니다.
+├── java/                                   # Java(JSP)
+├── php/                                    # PHP (5.6 ~ 8.x)
+├── curl/                                   # HTTPS 직접 호출 curl 예제 (언어 무관)
+│   ├── README.md
+│   └── xpay-curl.zip
+└── XPay-Docs-Kr/                           # 연동 가이드 (https://tosspayments.github.io/XPay/XPay-Docs-Kr/)
 ```
 
+zip 을 풀면 `xpay-<언어>-<기능>/` 폴더 아래에 기존 샘플과 같은 구조로 들어 있습니다. 언어별 공통 구성은 아래와 같습니다.
+
+| 언어 | 공통 라이브러리 | 설정 파일 |
+| --- | --- | --- |
+| asp | `install/XPayClientForCOM/` (COM 라이브러리 `XPayClientCom.dll`, X86/X64 × MD/MT) | `lgdacom/conf/` |
+| dotnet | `webapp/bin/XPayClientNet.dll` | `lgdacom/conf/` |
+| java | `webapp/WEB-INF/lib/` (XPayClient 4.1.0.0, JDK 1.8 ~ 17 빌드), `lib-jdk1.7/` (JDK 1.7 빌드) | `lgdacom/conf/` (`cacerts` 포함) |
+| php | `webapp/lgdacom/` (`XPayClient.php`, `JSON.php`) | `lgdacom/conf/` (`ca-bundle.crt` 포함) |
+
+각 zip 의 `README.md`에 설치 순서가, `webapp/<기능>/README.md`에 진입 페이지와 수정할 값이 정리되어 있습니다. 에스크로와 안심키인은 XPayClient 를 쓰지 않으므로 라이브러리와 설정 파일 없이 샘플만 들어 있습니다.
 
 ## 기능별 샘플
 
-| 기능 | 위치 (`java/webapp`, `php/webapp`, `dotnet/webapp`, `asp/webapp` 아래) | 연동 가이드 |
+폴더 이름은 네 언어가 같습니다. 예를 들어 PHP 취소 샘플은 `php/cancel/xpay-php-cancel.zip` 입니다.
+
+| 기능 | 폴더 (`asp/`, `dotnet/`, `java/`, `php/` 아래) | 연동 가이드 |
 | --- | --- | --- |
-| 통합결제창 결제 (PC) | `unified-checkout/pc` | 통합결제창 결제, XPayClient 호출 패턴 |
-| 통합결제창 결제 (모바일) | `unified-checkout/mobile` | 통합결제창 결제, XPayClient 호출 패턴 |
-| 가상계좌 결과수신 | `virtual-account` | 가상계좌 발급·변경, 방화벽 및 IP 정보 |
-| 가상계좌 발급·변경 | `virtual-account` (`CyberAccount`) | 가상계좌 발급·변경 |
-| 취소 | `cancel` | 취소·부분취소 |
+| 통합결제창 결제 (PC·모바일) | `unified-checkout` | 통합결제창 결제, XPayClient 호출 패턴 |
+| 가상계좌 발급·변경, 입금 결과수신 | `virtual-account` | 가상계좌 발급·변경, 방화벽 및 IP 정보 |
+| 취소·부분취소 | `cancel` | 취소·부분취소 |
 | 현금영수증 | `cash-receipt` | 현금영수증 |
 | 카드 비인증 결제 | `card-keyin` | 카드 비인증 결제 |
 | 카드 빌링 결제 | `card-billing` | 카드 빌링 결제 |
-| 결제창 빌링키 발급 | `card-billing-window` (PC, `mobile/`) | 결제창 빌링키 발급 |
-| 휴대폰 빌링 결제 | `mobile-billing` | 휴대폰 빌링 |
+| 결제창 빌링키 발급 (PC·모바일) | `card-billing-window` | 결제창 빌링키 발급 |
+| 휴대폰 빌링 결제 | `mobile-billing` | 휴대폰 빌링 결제 |
 | 분할정산 | `split-settlement` | 분할정산 |
 | 계좌 유효성 확인 | `acc-cert` | 계좌 유효성 확인 |
-| 거래 조회 | `search` | 거래 조회 |
-| 수동정산 | `settlement` | 수동정산 |
-| 안심키인 결제창 | `no-xpayclient/ansim-keyin/{java,php,dotnet,asp}` | 안심키인 결제창 |
-| 에스크로 배송등록·결과수신 | `https-api/escrow/{java,php,dotnet,asp}` | 에스크로 |
-| 거래·정산·현금영수증 조회, 무이자할부 조회 | `https-api/curl` | 일자별 거래조회 외 |
-
-각 폴더의 `README.md`에 진입 페이지, 수정할 값, 참고할 연동 가이드 페이지를 정리했습니다.
+| 거래 조회 | `search` | 거래조회 |
+| 수동정산 | `settlement` | 수동정산 요청 |
+| 안심키인 결제창 (XPayClient 미사용) | `ansim-keyin` | 안심키인 결제창 |
+| 에스크로 배송등록·결과수신 (XPayClient 미사용) | `escrow` | 에스크로 |
+| 거래·정산·현금영수증 조회, 무이자할부 조회 | 최상위 `curl/` | 일자별 거래조회 외 |
 
 ## 보안 주의사항
 
