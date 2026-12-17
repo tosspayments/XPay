@@ -22,7 +22,8 @@ XPay/
 │   ├── asp/                                 # ASP(Classic)
 │   └── dotnet/                              # ASP.NET(C#)
 ├── XPay-Docs-Kr/                            # 연동 가이드 (https://tosspayments.github.io/XPay/XPay-Docs-Kr/)
-├── docs-src/                                # 연동 가이드 원본(마크다운)과 HTML 생성 도구
+├── XPay-Docs-En/                            # 영문 연동 가이드 (https://tosspayments.github.io/XPay/XPay-Docs-En/)
+├── docs-src/                                # 연동 가이드 원본(마크다운, 국문 docs/ · 영문 docs-en/)과 HTML 생성 도구
 └── REPO_MAP.html                            # 저장소 지도
 ```
 
@@ -62,7 +63,16 @@ zip 을 풀면 `xpay-<언어>-<기능>/` 폴더 아래에 아래 구조로 들�
 
 ## 연동 가이드 문서
 
-연동 가이드도 이 저장소에서 관리합니다. 원본은 `docs-src/docs/`의 마크다운이고, `docs-src` 폴더에서 `php build-static.php ../XPay-Docs-Kr`를 실행하면 `XPay-Docs-Kr/`이 다시 만들어집니다. 두 폴더를 함께 커밋합니다. 자세한 내용은 `docs-src/실행방법.md`를 참고합니다.
+연동 가이드도 이 저장소에서 관리합니다. 국문 원본은 `docs-src/docs/`, 영문 원본은 `docs-src/docs-en/`의 마크다운입니다. `docs-src` 폴더에서 아래 명령을 실행하면 배포 폴더가 다시 만들어집니다.
+
+```text
+php build-static.php ../XPay-Docs-Kr       # 국문
+php build-static.php ../XPay-Docs-En en    # 영문 (English)
+```
+
+두 문서는 상단의 언어 전환 링크(English / 한국어)로 같은 페이지끼리 연결됩니다. 국문을 고치면 영문의 같은 파일도 함께 고치고, 원본과 배포 폴더를 함께 커밋합니다. 자세한 내용은 `docs-src/실행방법.md`를 참고합니다.
+
+An English version of the integration guide is available at https://tosspayments.github.io/XPay/XPay-Docs-En/.
 
 ## 보안 주의사항
 
